@@ -15,7 +15,7 @@ Um koi que cresce a cada commit e ganha as cores das linguagens que eu uso.
 **Contribuições:** 8.335 no total<br/>
 **Constância:** 39 semanas consecutivas com atividade; 246 dias ativos no último ano
 
-**Últimas 12 semanas:** <code>▆▅▄▅▃█▅▃█▄▁▁</code>
+**Últimas 12 semanas:** <code>▅▄▅▃█▅▃█▄▁▁ </code>
 
 </td>
 </tr></table>
