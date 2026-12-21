@@ -1,0 +1,66 @@
+# Atualiza o perfil todo dia: os números das células In [2] e In [3] do README e o
+# calendário em 3D da célula In [4]. Nada mais é gerado.
+#
+# Dados: git-koi (yalongwastaken/git-koi) fixado na v1.0.2; o binário vem da release e é
+# conferido pelo sha256 publicado. Só a coleta é usada (o desenho do koi foi aposentado).
+# Calendário em 3D: yoshi389111/github-profile-3d-contrib fixado no commit da v0.9.3
+# (conferido em 21/12/2026: o código só chama api.github.com/graphql).
+#
+# Proteção contra volta de versões antigas: dados/atualizar.py aborta se o README tiver
+# qualquer trecho antigo (koi, Pac-Man, bio antiga), e o commit só inclui README.md e 3d/.
+name: Perfil
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/perfil.yml, dados/atualizar.py]
+
+permissions:
+  contents: write
+
+concurrency: perfil
+
+jobs:
+  perfil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Baixar git-koi v1.0.2 e conferir o sha256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          a=git-koi-1.0.2-x86_64-unknown-linux-musl.tar.gz
+          gh release download v1.0.2 --repo yalongwastaken/git-koi --dir "$RUNNER_TEMP" --pattern "$a" --pattern "$a.sha256"
+          cd "$RUNNER_TEMP" && sha256sum -c "$a.sha256" && tar -xzf "$a"
+          echo "$RUNNER_TEMP/git-koi-1.0.2-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      - name: Coletar os dados públicos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git-koi collect "${{ github.repository_owner }}" --output "$RUNNER_TEMP/snap.json"
+      - name: Atualizar as células do README
+        run: python dados/atualizar.py "$RUNNER_TEMP/snap.json" README.md
+      - name: Calendário em 3D (github-profile-3d-contrib v0.9.3)
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Guardar só os dois temas usados
+        run: |
+          mkdir -p 3d
+          cp profile-3d-contrib/profile-night-rainbow.svg 3d/escuro.svg
+          cp profile-3d-contrib/profile-green.svg 3d/claro.svg
+          rm -rf profile-3d-contrib
+      - name: Commit se mudou (só README.md e 3d/)
+        shell: bash
+        run: |
+          git add README.md 3d/escuro.svg 3d/claro.svg
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "perfil: dados e calendário do dia"
+          git push --quiet

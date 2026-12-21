@@ -10,7 +10,7 @@ agora    Residência em IA · UnB/Eldorado
 dtype: object
 ```
 
-<!-- KOI:INICIO (gerado todo dia pelo workflow koi.yml; não editar à mão) -->
+<!-- DADOS:INICIO (gerado todo dia pelo workflow perfil.yml; não editar à mão) -->
 ```python
 In [2]: repos.linguagem.value_counts()
 ```
@@ -34,7 +34,7 @@ semanas_seguidas         42
 dias_ativos_12m         257
 dtype: int64
 ```
-<!-- KOI:FIM (dados públicos coletados com github.com/yalongwastaken/git-koi, licença MIT) -->
+<!-- DADOS:FIM (dados públicos coletados com github.com/yalongwastaken/git-koi, licença MIT) -->
 
 ```python
 In [4]: atividade.plot()
