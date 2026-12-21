@@ -131,7 +131,6 @@ def legenda(m: dict, comportamento: str) -> str:
         '<td width="320" valign="top"><img src="koi/lago.gif" width="300" '
         'alt="Koi gerado a partir da atividade pública no GitHub"></td>\n'
         '<td valign="top">\n\n'
-        "Um koi que cresce a cada commit e ganha as cores das linguagens que eu uso.\n\n"
         f"**Linguagens** em {m['n_repos']} repositórios públicos:<br/>\n{chips}\n\n"
         f"**Contribuições:** {total} no total<br/>\n"
         f"**Constância:** {m['seq']} semana{plural} consecutiva{plural} com atividade; "
