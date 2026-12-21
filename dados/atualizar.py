@@ -1,4 +1,4 @@
-"""Atualiza as células In [2] e In [3] do README do perfil com os dados públicos do dia.
+"""Atualiza as estatísticas diárias em um comentário do README do perfil.
 
 Uso (pelo workflow perfil.yml):
     python dados/atualizar.py <snapshot.json> README.md
@@ -15,9 +15,9 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-INICIO = "<!-- DADOS:INICIO (gerado todo dia pelo workflow perfil.yml; não editar à mão) -->"
-FIM = "<!-- DADOS:FIM (dados públicos coletados com github.com/yalongwastaken/git-koi, licença MIT) -->"
-PADRAO = re.compile(r"<!-- DADOS:INICIO.*?<!-- DADOS:FIM[^>]*-->", re.S)
+INICIO = "<!-- DADOS:INICIO"
+FIM = "DADOS:FIM -->"
+PADRAO = re.compile(r"<!-- DADOS:INICIO.*?DADOS:FIM[^>]*-->", re.S)
 
 # Trechos das versões antigas do perfil que não podem reaparecer.
 PROIBIDOS = [
@@ -52,21 +52,13 @@ def medidas(snap: dict) -> dict:
 
 
 def bloco(m: dict) -> str:
-    linguas = m["linguas"].most_common()
-    larg = max([len("linguagem")] + [len(l) for l, _ in linguas]) + 4
-    ling = "\n".join(f"{l:<{larg}}{n:>2}" for l, n in linguas)
-    ativ = [("contribuicoes_total", str(m["total"])),
-            ("semanas_seguidas", str(m["seq"])),
-            ("dias_ativos_12m", str(m["ativos_ano"]))]
-    la = max(len(k) for k, _ in ativ) + 4
-    lv = max(len(v) for _, v in ativ)
-    atividade = "\n".join(f"{k:<{la}}{v:>{lv}}" for k, v in ativ)
+    """Mantém o histórico sem recriar as células visíveis 2 e 3."""
+    linguas = ", ".join(f"{nome} {n}" for nome, n in m["linguas"].most_common())
     return (
         f"{INICIO}\n"
-        "```python\nIn [2]: repos.linguagem.value_counts()\n```\n"
-        f"```\nOut[2]:\nlinguagem\n{ling}\nName: count, dtype: int64\n```\n"
-        "```python\nIn [3]: atividade\n```\n"
-        f"```\nOut[3]:\n{atividade}\ndtype: int64\n```\n"
+        f"Linguagens por repositório público · {linguas}\n"
+        f"Contribuições no histórico {m['total']} · Semanas seguidas {m['seq']} · "
+        f"Dias ativos em 12 meses {m['ativos_ano']}\n"
         f"{FIM}"
     )
 
@@ -87,7 +79,7 @@ def main() -> int:
     if achados:
         sys.exit(f"Conteúdo antigo no README ({', '.join(achados)}): nada foi alterado.")
     readme.write_text(novo)
-    print("células In [2] e In [3] atualizadas")
+    print("estatísticas do perfil atualizadas")
     return 0
 
 

@@ -1,60 +1,30 @@
-# Matheus Rosa
-
 ```python
 In [1]: matheus.describe()
 ```
-```
-Out[1]:
-foco     Produtos com IA · Agentes · RAG · Evals · ML
-agora    Residência em IA · UnB/Eldorado
-dtype: object
-```
 
-<!-- DADOS:INICIO (gerado todo dia pelo workflow perfil.yml; não editar à mão) -->
-```python
-In [2]: repos.linguagem.value_counts()
-```
-```
-Out[2]:
-linguagem
-Python               4
-JavaScript           2
-Kotlin               1
-TypeScript           1
-Jupyter Notebook     1
-Name: count, dtype: int64
-```
-```python
-In [3]: atividade
-```
-```
-Out[3]:
-contribuicoes_total    9103
-semanas_seguidas         42
-dias_ativos_12m         257
-dtype: int64
-```
-<!-- DADOS:FIM (dados públicos coletados com github.com/yalongwastaken/git-koi, licença MIT) -->
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/nucleo.jpg"><img src="perfil/nucleo.webp" width="100%" alt="Matheus Rosa · Agentes de IA, RAG e evals"></picture>
 
 ```python
 In [4]: atividade.plot()
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="3d/escuro.svg">
-  <img src="3d/claro.svg" alt="Calendário de contribuições do último ano em 3D">
-</picture>
-<!-- Calendário em 3D gerado com github.com/yoshi389111/github-profile-3d-contrib (licença MIT) -->
+<a href="3d/escuro.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/aurora.jpg"><img src="perfil/aurora.webp" width="100%" alt="Aurora · 8.530 contribuições de 21/12/2025 a 21/12/2026. Abrir o calendário atualizado."></picture></a>
 
 ```python
 In [5]: projetos
 ```
 
 <p>
-<a href="https://github.com/matheushpr94/erp-agent-guardrails"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/erp-agent-guardrails-escuro.svg"><img src="projetos/erp-agent-guardrails-claro.svg" width="49%" alt="erp-agent-guardrails"></picture></a> <a href="https://github.com/matheushpr94/vacation-rental-finance-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/vacation-rental-finance-agent-escuro.svg"><img src="projetos/vacation-rental-finance-agent-claro.svg" width="49%" alt="vacation-rental-finance-agent"></picture></a>
-<a href="https://github.com/matheushpr94/relatorio-de-confianca-credito"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/relatorio-de-confianca-credito-escuro.svg"><img src="projetos/relatorio-de-confianca-credito-claro.svg" width="49%" alt="relatorio-de-confianca-credito"></picture></a> <a href="https://github.com/matheushpr94/dj-vs-knn-spotify"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/dj-vs-knn-spotify-escuro.svg"><img src="projetos/dj-vs-knn-spotify-claro.svg" width="49%" alt="dj-vs-knn-spotify"></picture></a>
+<a href="https://github.com/matheushpr94/erp-agent-guardrails"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/mini-erp.jpg"><img src="perfil/mini-erp.webp" width="49%" alt="Agente para ERP. Só grava após confirmação humana. ERP simulado."></picture></a> <a href="https://github.com/matheushpr94/vacation-rental-finance-agent"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/mini-kamara.jpg"><img src="perfil/mini-kamara.webp" width="49%" alt="Kamará. Confere reservas, parcelas e extratos da casa de férias."></picture></a><br>
+<a href="https://github.com/matheushpr94/relatorio-de-confianca-credito"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/mini-credito.jpg"><img src="perfil/mini-credito.webp" width="49%" alt="Risco de crédito. Avalia erros e incerteza com dados sintéticos."></picture></a> <a href="https://github.com/tiagotorres91/cadmo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/mini-cadmo.jpg"><img src="perfil/mini-cadmo.webp" width="49%" alt="Cadmo. Contribuí para o protocolo de colaboração com IA."></picture></a>
 </p>
 
 **Stack:** Python (pandas, scikit-learn), TypeScript/Node, MCP, LLMs, SQL/Postgres, uv.
 
 [LinkedIn](https://www.linkedin.com/in/matheus-rosa-bbb818432/) · Brasília, DF
+
+<!-- Atividade pública coletada com github.com/yalongwastaken/git-koi. Calendário de origem gerado com github.com/yoshi389111/github-profile-3d-contrib. Ambos sob licença MIT. -->
+<!-- DADOS:INICIO
+Linguagens por repositório público · Python 4, JavaScript 2, Kotlin 1, TypeScript 1, Jupyter Notebook 1
+Contribuições no histórico 9103 · Semanas seguidas 42 · Dias ativos em 12 meses 257
+DADOS:FIM -->
