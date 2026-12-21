@@ -7,7 +7,8 @@
 # (conferido em 21/12/2026: o código só chama api.github.com/graphql).
 #
 # Proteção contra volta de versões antigas: dados/atualizar.py aborta se o README tiver
-# qualquer trecho antigo (koi, Pac-Man, bio antiga), e o commit só inclui README.md e 3d/.
+# qualquer trecho antigo (koi, Pac-Man, bio antiga), o commit só inclui README.md e 3d/, e o
+# README não pode mudar fora do bloco DADOS (a versão publicada à mão é sempre a que vale).
 name: Perfil
 
 on:
@@ -59,6 +60,13 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nada mudou."
             exit 0
+          fi
+          # Trava contra regressão: fora do bloco DADOS, o README tem que ser igual ao da main
+          # que acabou de ser baixada. Qualquer outra diferença aborta sem commit.
+          fora() { sed '/<!-- DADOS:INICIO/,/DADOS:FIM -->/d'; }
+          if ! diff <(git show HEAD:README.md | fora) <(fora < README.md); then
+            echo "O README mudou fora do bloco DADOS: abortado, nada foi enviado."
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
