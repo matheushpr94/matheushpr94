@@ -1,5 +1,4 @@
-# Atualiza o perfil todo dia: os números das células In [2] e In [3] do README e o
-# calendário em 3D da célula In [4]. Nada mais é gerado.
+# Atualiza as estatísticas do README, a Aurora e os calendários em SVG.
 #
 # Dados: git-koi (yalongwastaken/git-koi) fixado na v1.0.2; o binário vem da release e é
 # conferido pelo sha256 publicado. Só a coleta é usada (o desenho do koi foi aposentado).
@@ -7,7 +6,7 @@
 # (conferido em 21/12/2026: o código só chama api.github.com/graphql).
 #
 # Proteção contra volta de versões antigas: dados/atualizar.py aborta se o README tiver
-# qualquer trecho antigo (koi, Pac-Man, bio antiga), o commit só inclui README.md e 3d/, e o
+# qualquer trecho antigo (koi, Pac-Man, bio antiga), o commit só inclui os arquivos listados e o
 # README não pode mudar fora do bloco DADOS (a versão publicada à mão é sempre a que vale).
 name: Perfil
 
@@ -16,7 +15,11 @@ on:
     - cron: "20 0 * * *"
   workflow_dispatch:
   push:
-    paths: [.github/workflows/perfil.yml, dados/atualizar.py]
+    paths:
+      - .github/workflows/perfil.yml
+      - dados/atualizar.py
+      - dados/aurora.py
+      - dados/requirements-aurora.txt
 
 permissions:
   contents: write
@@ -40,8 +43,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: git-koi collect "${{ github.repository_owner }}" --output "$RUNNER_TEMP/snap.json"
-      - name: Atualizar as células do README
+      - name: Atualizar as estatísticas do README
         run: python dados/atualizar.py "$RUNNER_TEMP/snap.json" README.md
+      - name: Coletar o calendário de contribuições dos últimos 12 meses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/calendar.json"
+      - name: Preparar o ambiente da Aurora
+        run: |
+          python -m venv "$RUNNER_TEMP/aurora"
+          "$RUNNER_TEMP/aurora/bin/python" -m pip install --only-binary=:all: --no-deps -r dados/requirements-aurora.txt
+      - name: Gerar a Aurora animada e a versão estática
+        run: |
+          "$RUNNER_TEMP/aurora/bin/python" dados/aurora.py "$RUNNER_TEMP/calendar.json"
       - name: Calendário em 3D (github-profile-3d-contrib v0.9.3)
         uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
         env:
@@ -53,10 +78,10 @@ jobs:
           cp profile-3d-contrib/profile-night-rainbow.svg 3d/escuro.svg
           cp profile-3d-contrib/profile-green.svg 3d/claro.svg
           rm -rf profile-3d-contrib
-      - name: Commit se mudou (só README.md e 3d/)
+      - name: Publicar as estatísticas, os calendários e a Aurora se houver mudanças
         shell: bash
         run: |
-          git add README.md 3d/escuro.svg 3d/claro.svg
+          git add README.md 3d/escuro.svg 3d/claro.svg perfil/aurora.webp perfil/aurora.jpg
           if git diff --cached --quiet; then
             echo "Nada mudou."
             exit 0
@@ -70,5 +95,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet --message "perfil: dados e calendário do dia"
+          git commit --quiet --message "perfil: dados, calendários e Aurora do dia"
           git push --quiet

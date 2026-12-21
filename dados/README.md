@@ -37,6 +37,8 @@ Inclua os dias sem atividade para preservar todo o período. Datas repetidas, co
 
 ## Atualização diária
 
-A coleta do JSON e a publicação ficam fora do gerador. Para renovar a Aurora diariamente, a automação precisa fornecer o calendário atualizado, executar o comando e incluir os dois arquivos de `perfil/` no commit. O gerador não usa token, não consulta o GitHub e não altera o README.
+O [workflow Perfil](../.github/workflows/perfil.yml) está agendado para 00h20 UTC (21h20 em Brasília). Ele consulta o calendário público dos últimos 12 meses via GraphQL, guarda o JSON em uma pasta temporária e executa o gerador em um ambiente Python isolado. O gerador não usa token, não consulta o GitHub e não altera o README.
+
+Quando há mudanças, o workflow publica o WebP e o JPG junto com as estatísticas e os calendários em SVG. Para antecipar uma atualização, use [Actions → Perfil → Run workflow](https://github.com/matheushpr94/matheushpr94/actions/workflows/perfil.yml) na branch `main`.
 
 Para testar, execute `python -m unittest discover -s dados -v`.
