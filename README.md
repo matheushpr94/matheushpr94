@@ -8,7 +8,7 @@ In [1]: matheus.describe()
 In [4]: atividade.plot()
 ```
 
-<a href="3d/escuro.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/aurora.jpg"><img src="perfil/aurora.webp" width="100%" alt="Aurora · 8.530 contribuições de 21/12/2025 a 21/12/2026. Abrir o calendário atualizado."></picture></a>
+<a href="3d/escuro.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/aurora.jpg"><img src="perfil/aurora.webp" width="100%" alt="Aurora · Contribuições diárias em relevo. Abrir o calendário atualizado."></picture></a>
 
 ```python
 In [5]: projetos
