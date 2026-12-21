@@ -6,6 +6,8 @@
 # pacman-contribution-graph 5.5.2 (versão e hashes fixos no package-lock.json). O action pronto do
 # autor não é usado: ele envia o usuário e a pontuação para o servidor dele (ranking público).
 # Aqui o domínio do autor fica bloqueado na rede durante a geração e o código instalado é conferido.
+# O calendário em 3D (3d/) vem do yoshi389111/github-profile-3d-contrib fixado no commit da v0.9.3
+# (conferido em 21/12/2026: o código só chama api.github.com/graphql).
 name: Koi
 
 on:
@@ -60,15 +62,26 @@ jobs:
             https://github.com/Platane/snk https://v0-new-project-q1hhrdodoye-abozanona-gmailcoms-projects.vercel.app/api/contributions | sort -u > /tmp/permitidos.txt
           if ! diff /tmp/permitidos.txt /tmp/urls.txt; then echo "A biblioteca mudou de endereços: abortado."; exit 1; fi
           node gerar.mjs "${{ github.repository_owner }}" .
+      - name: Calendário em 3D (github-profile-3d-contrib v0.9.3)
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Guardar só os dois temas usados
+        run: |
+          mkdir -p 3d
+          cp profile-3d-contrib/profile-night-rainbow.svg 3d/escuro.svg
+          cp profile-3d-contrib/profile-green.svg 3d/claro.svg
+          rm -rf profile-3d-contrib
       - name: Commit se mudou
         shell: bash
         run: |
-          git add koi/koi.gif koi/lago.gif README.md pacman/pacman.svg pacman/pacman-escuro.svg
+          git add koi/koi.gif koi/lago.gif README.md pacman/pacman.svg pacman/pacman-escuro.svg 3d/escuro.svg 3d/claro.svg
           if git diff --cached --quiet; then
             echo "Nada mudou."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet --message "perfil: koi e pac-man do dia"
+          git commit --quiet --message "perfil: dados e calendário do dia"
           git push --quiet

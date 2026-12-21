@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="168" viewBox="0 0 420 168">
+<style>.n{font:600 16px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#58a6ff}.d{font:13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#c9d1d9}.c{font:12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}</style>
+<rect x=".5" y=".5" width="419" height="167" rx="8" fill="#0d1117" stroke="#30363d"/>
+<rect x="0" y="0" width="4" height="168" rx="2" fill="#f1e05a"/>
+<text x="20" y="36" class="n">vacation-rental-finance-agent</text><text x="20" y="66" class="d">Dedup e categorização com golden sets, saída</text><text x="20" y="86" class="d">de LLM validada, anomalias por MCP.</text><rect x="20" y="128" rx="10" width="88" height="22" fill="#21262d" stroke="#30363d"/><text x="27" y="143" class="c">JavaScript</text><rect x="116.0" y="128" rx="10" width="36" height="22" fill="#21262d" stroke="#30363d"/><text x="123.0" y="143" class="c">LLM</text><rect x="160.2" y="128" rx="10" width="36" height="22" fill="#21262d" stroke="#30363d"/><text x="167.2" y="143" class="c">MCP</text></svg>

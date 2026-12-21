@@ -41,21 +41,19 @@ In [4]: atividade.plot()
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pacman/pacman-escuro.svg">
-  <img src="pacman/pacman.svg" alt="Pac-Man percorrendo o calendário de contribuições do último ano">
+  <source media="(prefers-color-scheme: dark)" srcset="3d/escuro.svg">
+  <img src="3d/claro.svg" alt="Calendário de contribuições do último ano em 3D">
 </picture>
-<!-- Pac-Man gerado com a biblioteca github.com/abozanona/pacman-contribution-graph -->
+<!-- Calendário em 3D gerado com github.com/yoshi389111/github-profile-3d-contrib (licença MIT) -->
 
 ```python
 In [5]: projetos
 ```
 
-| Projeto | Resumo |
-|---|---|
-| [**erp-agent-guardrails**](https://github.com/matheushpr94/erp-agent-guardrails) | Agente de LLM que opera um ERP financeiro e só grava algo depois da confirmação do cliente. Servidor MCP em TypeScript, testes que precisam reprovar código sabotado e evals pass^k. Em produção para um cliente |
-| [**vacation-rental-finance-agent**](https://github.com/matheushpr94/vacation-rental-finance-agent) | Agente financeiro de um imóvel de temporada: dedup e categorização com golden sets, LLM com saída validada, saldos e anomalias expostos por MCP. Em produção |
-| [**relatorio-de-confianca-credito**](https://github.com/matheushpr94/relatorio-de-confianca-credito) | Avaliação de um modelo de crédito antes de ir para produção: custo e limiar, calibração, subgrupos com intervalo de confiança e abstenção, num relatório gerado por script |
-| [**dj-vs-knn-spotify**](https://github.com/matheushpr94/dj-vs-knn-spotify) | Um kNN sobre features de áudio comparado com a regra de mixagem de um DJ: 79,6% das sugestões seriam recusadas. Análise reprodutível, com piso em cada resultado |
+<p>
+<a href="https://github.com/matheushpr94/erp-agent-guardrails"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/erp-agent-guardrails-escuro.svg"><img src="projetos/erp-agent-guardrails-claro.svg" width="49%" alt="erp-agent-guardrails"></picture></a> <a href="https://github.com/matheushpr94/vacation-rental-finance-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/vacation-rental-finance-agent-escuro.svg"><img src="projetos/vacation-rental-finance-agent-claro.svg" width="49%" alt="vacation-rental-finance-agent"></picture></a>
+<a href="https://github.com/matheushpr94/relatorio-de-confianca-credito"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/relatorio-de-confianca-credito-escuro.svg"><img src="projetos/relatorio-de-confianca-credito-claro.svg" width="49%" alt="relatorio-de-confianca-credito"></picture></a> <a href="https://github.com/matheushpr94/dj-vs-knn-spotify"><picture><source media="(prefers-color-scheme: dark)" srcset="projetos/dj-vs-knn-spotify-escuro.svg"><img src="projetos/dj-vs-knn-spotify-claro.svg" width="49%" alt="dj-vs-knn-spotify"></picture></a>
+</p>
 
 **Stack:** Python (pandas, scikit-learn), TypeScript/Node, MCP, LLMs, SQL/Postgres, uv.
 
