@@ -108,37 +108,31 @@ def medidas(snap: dict) -> dict:
 
 
 def legenda(m: dict, comportamento: str) -> str:
-    """Bloco do README em tabela de duas colunas: imagem à esquerda, dados à direita.
+    """Bloco do README em células de notebook (continua o topo `matheus.describe()`).
 
-    Tabela em vez de imagem flutuante (align="left"): no GitHub o float deixa os
-    marcadores da lista encostados na imagem. A tabela mantém a coluna de texto
-    separada, com espaçamento fixo, em qualquer largura de tela.
+    Cada número vira a saída de uma célula, no formato que o pandas imprime: um
+    value_counts() para as linguagens e uma Series para a atividade. O koi não é
+    mais desenhado no README; o git-koi segue só como coletor dos dados públicos.
     """
-    def selo(l: str, n: int) -> str:
-        rotulo = l.replace(" ", "%20").replace("-", "--")
-        cor = m["cores"].get(l, "#888888").lstrip("#")
-        s = "s" if n > 1 else ""
-        return (f'<img src="https://img.shields.io/badge/{rotulo}-{n}%20repo{s}-{cor}" '
-                f'alt="{l}">')
+    def fmt(n: int) -> str:
+        return f"{n:,}".replace(",", ".")
 
-    chips = " ".join(selo(l, n) for l, n in m["linguas"].most_common())
-    total = f"{m['total']:,}".replace(",", ".")
-    plural = "s" if m["seq"] != 1 else ""
-    recorde = m["melhor_dia"].strftime("%d/%m/%Y")
+    linguas = m["linguas"].most_common()
+    larg = max([len("linguagem")] + [len(l) for l, _ in linguas]) + 4
+    ling = "\n".join(f"{l:<{larg}}{n:>2}" for l, n in linguas)
+    ativ = [("contribuicoes_total", str(m["total"])),
+            ("semanas_seguidas", str(m["seq"])),
+            ("dias_ativos_12m", str(m["ativos_ano"]))]
+    la = max(len(k) for k, _ in ativ) + 4
+    lv = max(len(v) for _, v in ativ)
+    atividade = "\n".join(f"{k:<{la}}{v:>{lv}}" for k, v in ativ)
     return (
         "<!-- KOI:INICIO (gerado todo dia pelo workflow koi.yml; não editar à mão) -->\n"
-        "<table><tr>\n"
-        '<td width="320" valign="top"><img src="koi/lago.gif" width="300" '
-        'alt="Koi gerado a partir da atividade pública no GitHub"></td>\n'
-        '<td valign="top">\n\n'
-        f"**Linguagens** em {m['n_repos']} repositórios públicos:<br/>\n{chips}\n\n"
-        f"**Contribuições:** {total} no total<br/>\n"
-        f"**Constância:** {m['seq']} semana{plural} consecutiva{plural} com atividade; "
-        f"{m['ativos_ano']} dias ativos no último ano\n\n"
-        f"**Últimas 12 semanas:** <code>{m['barra']}</code>\n\n"
-        "</td>\n"
-        "</tr></table>\n"
-        "<!-- KOI:FIM (koi desenhado por github.com/yalongwastaken/git-koi, licença MIT) -->"
+        "```python\nIn [2]: repos.linguagem.value_counts()\n```\n"
+        f"```\nOut[2]:\nlinguagem\n{ling}\nName: count, dtype: int64\n```\n"
+        "```python\nIn [3]: atividade\n```\n"
+        f"```\nOut[3]:\n{atividade}\ndtype: int64\n```\n"
+        "<!-- KOI:FIM (dados públicos coletados com github.com/yalongwastaken/git-koi, licença MIT) -->"
     )
 
 

@@ -11,21 +11,34 @@ dtype: object
 ```
 
 <!-- KOI:INICIO (gerado todo dia pelo workflow koi.yml; não editar à mão) -->
-<table><tr>
-<td width="320" valign="top"><img src="koi/lago.gif" width="300" alt="Koi gerado a partir da atividade pública no GitHub"></td>
-<td valign="top">
+```python
+In [2]: repos.linguagem.value_counts()
+```
+```
+Out[2]:
+linguagem
+Python               4
+JavaScript           2
+Kotlin               1
+TypeScript           1
+Jupyter Notebook     1
+Name: count, dtype: int64
+```
+```python
+In [3]: atividade
+```
+```
+Out[3]:
+contribuicoes_total    9103
+semanas_seguidas         42
+dias_ativos_12m         257
+dtype: int64
+```
+<!-- KOI:FIM (dados públicos coletados com github.com/yalongwastaken/git-koi, licença MIT) -->
 
-**Linguagens** em 9 repositórios públicos:<br/>
-<img src="https://img.shields.io/badge/Python-4%20repos-3572a5" alt="Python"> <img src="https://img.shields.io/badge/JavaScript-2%20repos-f1e05a" alt="JavaScript"> <img src="https://img.shields.io/badge/Kotlin-1%20repo-a97bff" alt="Kotlin"> <img src="https://img.shields.io/badge/TypeScript-1%20repo-3178c6" alt="TypeScript"> <img src="https://img.shields.io/badge/Jupyter%20Notebook-1%20repo-da5b0b" alt="Jupyter Notebook">
-
-**Contribuições:** 9.103 no total<br/>
-**Constância:** 42 semanas consecutivas com atividade; 257 dias ativos no último ano
-
-**Últimas 12 semanas:** <code>▅▃█▅▃█▄▁▂ ▂▄</code>
-
-</td>
-</tr></table>
-<!-- KOI:FIM (koi desenhado por github.com/yalongwastaken/git-koi, licença MIT) -->
+```python
+In [4]: atividade.plot()
+```
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pacman/pacman-escuro.svg">
@@ -33,7 +46,9 @@ dtype: object
 </picture>
 <!-- Pac-Man gerado com a biblioteca github.com/abozanona/pacman-contribution-graph -->
 
-### Projetos
+```python
+In [5]: projetos
+```
 
 | Projeto | Resumo |
 |---|---|
