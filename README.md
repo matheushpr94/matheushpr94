@@ -2,13 +2,13 @@
 In [1]: matheus.describe()
 ```
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/nucleo.jpg"><img src="perfil/nucleo.webp" width="100%" alt="Matheus Rosa · Agentes de IA, RAG e evals"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/nucleo.jpg"><img src="perfil/nucleo.webp" width="100%" alt="Matheus Rosa · Agentes de IA, RAG e evals. O ipê floresce quando o terminal conclui a avaliação."></picture>
 
 ```python
 In [4]: atividade.plot()
 ```
 
-<a href="3d/escuro.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/aurora.jpg"><img src="perfil/aurora.webp" width="100%" alt="Aurora · Contribuições diárias em relevo. Abrir o calendário atualizado."></picture></a>
+<a href="3d/escuro.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/aurora.jpg"><img src="perfil/aurora.webp" width="100%" alt="Aurora · O calendário diário vira uma constelação com totais mensais sobre a Chapada dos Veadeiros. Abrir o calendário atualizado."></picture></a>
 
 ```python
 In [5]: projetos

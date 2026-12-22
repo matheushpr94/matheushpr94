@@ -1,19 +1,21 @@
 # Aurora
 
-O gerador lê um calendário local do GitHub e desenha uma coluna por dia. A altura e a cor seguem a contagem de contribuições em escala logarítmica, em relação ao dia de maior atividade. O título soma as contagens e usa a primeira e a última data do arquivo, inclusive dias com zero contribuições.
+O gerador transforma o calendário do GitHub em uma animação da Chapada dos Veadeiros. Ao pôr do sol, cada quadrado representa um dia. As cores indicam 0, 1–4, 5–14, 15–37, 38–85 ou 86 ou mais contribuições. As semanas começam no domingo.
+
+Quando anoitece, os dias ativos se agrupam por mês e formam uma constelação. A altura de cada estrela representa o total mensal. O maior total positivo recebe destaque em dourado. A soma e as datas do cabeçalho vêm dos dias fornecidos, inclusive os sem atividade. O primeiro e o último mês podem ser parciais.
 
 ## Execução
 
-Use Python 3.10 ou superior com a versão do Pillow fixada em [requirements-aurora.txt](requirements-aurora.txt). As fontes DejaVu Sans Bold e DejaVu Sans Mono dão o acabamento da versão Ubuntu. Se faltarem, o gerador usa a fonte incluída no Pillow.
+Use Python 3.11 ou superior com as versões do Pillow e do NumPy fixadas em [requirements-aurora.txt](requirements-aurora.txt). As fontes DejaVu Sans Bold e DejaVu Sans Mono dão o acabamento da versão Ubuntu. Se faltarem, o gerador usa a fonte incluída no Pillow.
 
-Na raiz do repositório, com o pacote do Pillow disponível em uma pasta local de wheels, todo o processo pode rodar sem rede.
+Na raiz do repositório, com os dois pacotes disponíveis em uma pasta local de wheels, todo o processo pode rodar sem rede.
 
 ```sh
 python -m pip install --no-index --find-links ./wheels -r dados/requirements-aurora.txt
 python dados/aurora.py calendario.json
 ```
 
-O comando grava `perfil/aurora.webp` (968 × 366, 72 quadros em 4,8 s, repetição contínua) e `perfil/aurora.jpg` (1200 × 454, relevo completo). Para experimentar em outra pasta, use `--saida previa`. Para ler da entrada padrão, use `-` no lugar do arquivo.
+O comando grava `perfil/aurora.webp` (968 × 366, 144 quadros em 12 s, repetição contínua) e `perfil/aurora.jpg` (1200 × 454, constelação para quem prefere movimento reduzido). Para experimentar em outra pasta, use `--saida previa`. Para ler da entrada padrão, use `-` no lugar do arquivo.
 
 ## Entrada
 
