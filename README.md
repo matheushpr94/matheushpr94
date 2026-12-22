@@ -2,7 +2,7 @@
 In [1]: matheus.describe()
 ```
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/nucleo.jpg"><img src="perfil/nucleo.webp" width="100%" alt="Matheus Rosa · Agentes de IA, RAG e evals. O ipê floresce quando o terminal conclui a avaliação."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="perfil/nucleo.jpg"><img src="perfil/nucleo.webp" width="100%" alt="Matheus Rosa · Agentes de IA, RAG e evals. MLflow · LangGraph · Langfuse. O ipê floresce quando o terminal conclui a avaliação."></picture>
 
 ```python
 In [4]: atividade.plot()
